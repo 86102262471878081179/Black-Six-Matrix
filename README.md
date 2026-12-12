@@ -21,7 +21,7 @@ Keine Zertifizierung, keine ISO- oder EU-AI-Act-Konformitätsgarantie, kein WORM
 
 Die Policy-Engine unter `core/runtime-governance/` ist ein kleiner Python-Kern ohne Abhängigkeiten: strikter JSON-Loader, exakte Aktionsnamen, Vorrang deny vor review vor allow, unbekannte Aktionen gehen in review. Sie enthält 5 Regeln: Secrets, Falldaten sowie Gesundheits- und Minderjährigendaten öffentlich deny, Behauptungen ohne Beleg review, normaler Dokumentenindex allow.
 
-Grenze: Die Engine bewertet nur Aktionsnamen. Sie scannt keine Inhalte, erkennt keine Secrets selbst und ist noch in kein Backend eingebunden. Die Einstufung bleibt Sache des Aufrufers und des Menschen.
+Grenze: Die Engine bewertet nur Aktionsnamen. Sie scannt keine Inhalte, erkennt keine Secrets selbst und haengt nur an einem kleinen lokalen FastAPI-Geruests (PHASE4_API.md, HTTP-Schicht nicht laufzeitgetestet). Die Einstufung bleibt Sache des Aufrufers und des Menschen.
 
 Tests lokal, Python 3.12:
 
@@ -29,7 +29,7 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 30 Tests, alle OK (inklusive CALM-Validator und Backend-Kern aus Phase 3, siehe PHASE3_BACKEND.md).
+Stand 2026-12-12: 35 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3 und API-Logik Phase 4).
 
 ## Regeln
 
