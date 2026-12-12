@@ -29,9 +29,49 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 40 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3, API-Logik Phase 4 und sauberer Registry).
+Stand 2026-12-12: 43 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3, API-Logik Phase 4 und sauberer Registry und Architektur-Seite).
 
 Die bereinigte Registry liegt unter `registry/` (114 Einträge: 91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg). Audit und Zählung: `registry/REGISTRY_AUDIT.md`.
+
+## Architektur
+
+Sechs Sparten, ehrlicher Status, Geplantes sichtbar getrennt. Ausführlich: [docs/ARCHITEKTUR.md](./docs/ARCHITEKTUR.md).
+
+```mermaid
+flowchart LR
+  T["Thomas entscheidet"] --> G["Graf von Muse"]
+  Q["Quellen: PDF, Drive, Bilder"] --> S2
+  subgraph S1["01 Kern"]
+    PE["Policy-Engine: 5 Regeln, getestet"]
+    REG["Registry: 114 Einträge, Validator"]
+    CH["Hashkette, Cache, Parser, CALM: getestet"]
+  end
+  subgraph S2["02 Dokumente"]
+    IN["Eingang, Hash, Metadaten, Index: dokumentiert"]
+  end
+  subgraph S3["03 Prüfung"]
+    RV["13 Prüfrollen: Arbeitsmethode"]
+    EV["Primärbeleg vor Behauptung"]
+  end
+  subgraph S4["04 Archiv"]
+    AR["94 Drive-Einträge, 73 sortiert"]
+    LB["8 Bibliotheken"]
+  end
+  subgraph S5["05 Oberfläche"]
+    W["Webador live"]
+    V["Vercel-Plattform live"]
+    API["API-Kern getestet; FastAPI-HTTP nur Syntax"]
+  end
+  subgraph S6["06 Ausbau - geplant"]
+    P["Consensus, Recovery, Cluster, Vector"]
+    X["Go/Rust: Experiment"]
+  end
+  S2 --> S1 --> S3 --> S4 --> S5
+  G --> S3
+  T -. Freigabe .-> S5
+  TESTS["43 Tests grün"] --> S1
+  S1 -. nicht integriert .-> S6
+```
 
 ## Regeln
 

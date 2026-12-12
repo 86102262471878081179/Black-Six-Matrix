@@ -38,13 +38,19 @@ th{font:13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
 textarea,input,select{width:100%;background:#0d0d10;color:var(--silver);border:1px solid var(--line);padding:13px;font:15px ui-monospace,monospace;margin:8px 0}
 button{cursor:pointer;padding:12px 20px;margin:6px 6px 6px 0;background:linear-gradient(180deg,#262630,#14141a);color:var(--silver);border:1px solid var(--gold);font:13px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 out,pre{display:block;white-space:pre-wrap;word-break:break-all;background:#0d0d10;border:1px solid #2a2a33;padding:15px;min-height:52px;font:13px/1.6 ui-monospace,monospace;color:#cfd8cf}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:34px}
+.node{flex:1 1 150px;border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));padding:18px}
+.node b{display:block;font:13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.node span{display:block;border:1px solid #2a2a33;background:#0d0d10;color:#cfcfd9;padding:9px 11px;margin-top:8px;font-size:14px;line-height:1.45}
+.node.planbox{border-style:dashed;opacity:.78}
+.arr{align-self:center;color:var(--gold);font-size:22px}
 footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;color:var(--mut)}
 @media(max-width:640px){.hero{padding:70px 0 55px}nav{gap:12px}table{font-size:13px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
-<b>B6_SYS</b><a href="#sparten">Sparten</a><a href="#komponenten">Komponenten</a><a href="#pruefung">Prüfung</a><a href="#werkzeuge">Werkzeuge</a><a href="#zahlen">Zahlen</a><a href="#grenzen">Grenzen</a>
+<b>B6_SYS</b><a href="#sparten">Sparten</a><a href="#architektur">Architektur</a><a href="#komponenten">Komponenten</a><a href="#pruefung">Prüfung</a><a href="#werkzeuge">Werkzeuge</a><a href="#zahlen">Zahlen</a><a href="#grenzen">Grenzen</a>
 </nav></div></header>
 
 <div class="hero"><div class="wrap">
@@ -69,6 +75,20 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <article class="card"><div class="num">06</div><h3>Ausbau</h3><p>Transport, API und Deploy sind dokumentiert. Consensus, Recovery, Cluster und Vector sind geplant — und stehen hier auch nur als geplant.</p><span class="tag plan">geplant</span></article>
 </div></section>
 
+<section id="architektur"><div class="kicker">Eine Karte</div><h2>Architektur</h2>
+<p>Thomas entscheidet, Graf von Muse bereitet vor. Der Fluss läuft von den Quellen über Dokumente, Kern und Prüfung ins Archiv und erst dann auf eine Oberfläche — veröffentlicht nur mit Freigabe. Dieselbe Karte liegt als Mermaid-Quelle im Repository.</p>
+<div class="flow">
+<div class="node"><b>Quellen</b><span>PDF, Drive, Bilder</span></div><div class="arr">→</div>
+<div class="node"><b>02 Dokumente</b><span>Eingang, Hash, Metadaten, Index: dokumentiert</span></div><div class="arr">→</div>
+<div class="node"><b>01 Kern</b><span>Policy-Engine: 5 Regeln, getestet</span><span>Registry: 114 Einträge, Validator</span><span>Hashkette, Cache, Parser, CALM: getestet</span><span>43 Tests grün</span></div><div class="arr">→</div>
+<div class="node"><b>03 Prüfung</b><span>13 Prüfrollen: Arbeitsmethode</span><span>Primärbeleg vor Behauptung</span></div><div class="arr">→</div>
+<div class="node"><b>04 Archiv</b><span>94 Drive-Einträge, 73 sortiert</span><span>8 Bibliotheken</span></div><div class="arr">→</div>
+<div class="node"><b>05 Oberfläche</b><span>Webador live</span><span>Vercel-Plattform live</span><span>API-Kern getestet; FastAPI-HTTP nur Syntax</span></div>
+</div>
+<div class="flow">
+<div class="node planbox"><b>06 Ausbau — geplant, nicht integriert</b><span>Consensus, Recovery, Cluster, Vector</span><span>Go/Rust: Experiment</span></div>
+</div></section>
+
 <section id="komponenten"><div class="kicker">Maschine</div><h2>Komponenten und Status</h2>
 <p>Stand der Konsolidierung. Kein laufendes Kunden-Backend, keine Zertifizierung, kein Laufzeitanspruch ohne Nachweis in Code und Tests.</p>
 <table><tr><th>Komponente</th><th>Was sie tut</th><th>Status</th></tr>
@@ -85,7 +105,7 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <tr><td>Go und Rust</td><td>Ledger-, XJustiz- und Merkle-Experimente, ausdrücklich kein zweites Backend.</td><td class="plan">Experiment</td></tr>
 <tr><td>Consensus · Recovery · Cluster · Vector</td><td>Dokumentierte Zielbilder ohne Laufzeitnachweis.</td><td class="plan">geplant</td></tr>
 </table>
-<p class="fine">Teststand: 35 Unit-Tests, alle OK (Python 3.12). Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
+<p class="fine">Teststand: 43 Unit-Tests, alle OK (Python 3.12). Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
 
 <section id="pruefung"><div class="kicker">Gegenprüfung</div><h2>Dreizehn Prüfrollen</h2>
 <p>Eine Arbeitsmethode für Red-Teaming eigener Entwürfe. Rollen desselben Modells sind nicht statistisch unabhängig; echte Unabhängigkeit entsteht durch getrennte Quellen, Kontexte oder Blindprüfung.</p>
@@ -126,7 +146,7 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <div class="stat"><b>13</b><span>Prüfrollen</span></div>
 <div class="stat"><b>91</b><span>Seiten Regel-Matrix</span></div>
 <div class="stat"><b>274</b><span>Seiten System-Doku</span></div>
-<div class="stat"><b>35</b><span>Tests, alle OK</span></div>
+<div class="stat"><b>43</b><span>Tests, alle OK</span></div>
 </div></section>
 
 <section id="grenzen"><div class="kicker">Ehrlich</div><h2>Grenzen und Datenschutz</h2>
@@ -136,7 +156,7 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <article class="card"><h3>Diese Seite</h3><p>Eine statische Datei: kein Tracking, keine externen Schriften oder Skripte, keine Formulare, keine Konten. Werkzeuge rechnen lokal; beim Schließen ist die Sitzung weg.</p></article>
 <article class="card"><h3>Sensible Daten</h3><p>Keine Fallakten, Gesundheitsdaten oder Daten Minderjähriger in öffentlichen Repositories. Bitte keine sensiblen Unterlagen unaufgefordert senden.</p></article>
 </div>
-<p style="margin-top:30px">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/Black-Six-Matrix">GitHub-Repository</a></p>
+<p style="margin-top:30px">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/b6_sys-komponents">GitHub-Repository</a></p>
 </section>
 </main>
 
