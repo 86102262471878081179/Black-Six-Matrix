@@ -29,7 +29,9 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 35 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3 und API-Logik Phase 4).
+Stand 2026-12-12: 40 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3, API-Logik Phase 4 und sauberer Registry).
+
+Die bereinigte Registry liegt unter `registry/` (114 Einträge: 91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg). Audit und Zählung: `registry/REGISTRY_AUDIT.md`.
 
 ## Regeln
 
