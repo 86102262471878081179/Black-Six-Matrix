@@ -45,10 +45,47 @@ class PolicyEngineTests(unittest.TestCase):
         ])
         self.assertEqual(engine.evaluate("export_data").outcome, "review")
 
-    def test_checked_in_empty_policy_reviews_unknown_actions(self):
+    def checked_in_engine(self):
         rules = load_rules(ROOT / "core" / "runtime-governance" / "policy_rules.json")
-        self.assertEqual(rules, ())
-        self.assertEqual(PolicyEngine(rules).evaluate("anything").outcome, "review")
+        self.assertEqual(len(rules), 5)
+        return PolicyEngine(rules)
+
+    def test_checked_in_policy_reviews_unknown_actions(self):
+        decision = self.checked_in_engine().evaluate("anything")
+        self.assertEqual(decision.outcome, "review")
+        self.assertEqual(decision.reason, "no_matching_rule")
+
+    def test_checked_in_policy_denies_public_secrets(self):
+        decision = self.checked_in_engine().evaluate("publish_secrets_publicly")
+        self.assertEqual(decision.outcome, "deny")
+        self.assertEqual(decision.matched_rule_ids, ("deny-public-secrets",))
+
+    def test_checked_in_policy_denies_public_case_data(self):
+        decision = self.checked_in_engine().evaluate("publish_case_data_publicly")
+        self.assertEqual(decision.outcome, "deny")
+        self.assertEqual(decision.matched_rule_ids, ("deny-public-case-data",))
+
+    def test_checked_in_policy_denies_public_health_or_minor_data(self):
+        decision = self.checked_in_engine().evaluate(
+            "publish_health_or_minor_data_publicly"
+        )
+        self.assertEqual(decision.outcome, "deny")
+        self.assertEqual(
+            decision.matched_rule_ids, ("deny-public-health-or-minor-data",)
+        )
+
+    def test_checked_in_policy_reviews_claim_without_evidence(self):
+        decision = self.checked_in_engine().evaluate("publish_claim_without_evidence")
+        self.assertEqual(decision.outcome, "review")
+        self.assertEqual(decision.reason, "review_rule_matched")
+        self.assertEqual(
+            decision.matched_rule_ids, ("review-claim-without-evidence",)
+        )
+
+    def test_checked_in_policy_allows_document_index(self):
+        decision = self.checked_in_engine().evaluate("build_document_index")
+        self.assertEqual(decision.outcome, "allow")
+        self.assertEqual(decision.matched_rule_ids, ("allow-document-index",))
 
     def test_loader_rejects_duplicate_rule_ids(self):
         rule = {

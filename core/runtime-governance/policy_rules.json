@@ -1,4 +1,1 @@
-{
-  "policy_version": "1.0.0",
-  "rules": []
-}
+{"policy_version":"1.0.0","rules":[{"action":"publish_secrets_publicly","description":"Passwörter, API-Schlüssel, Tokens und andere Secrets werden nicht öffentlich veröffentlicht.","effect":"deny","id":"deny-public-secrets"},{"action":"publish_case_data_publicly","description":"Fallakten und Falldaten werden nicht öffentlich veröffentlicht.","effect":"deny","id":"deny-public-case-data"},{"action":"publish_health_or_minor_data_publicly","description":"Gesundheitsdaten und Daten Minderjähriger werden nicht öffentlich veröffentlicht.","effect":"deny","id":"deny-public-health-or-minor-data"},{"action":"publish_claim_without_evidence","description":"Eine öffentliche Behauptung ohne Beleg braucht vorher eine menschliche Prüfung.","effect":"review","id":"review-claim-without-evidence"},{"action":"build_document_index","description":"Ein normaler Dokumentenindex ist erlaubt; die Einstufung der Inhalte bleibt Sache des Aufrufers.","effect":"allow","id":"allow-document-index"}]}
