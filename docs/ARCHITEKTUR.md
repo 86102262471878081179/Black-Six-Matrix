@@ -36,7 +36,7 @@ flowchart LR
   S2 --> S1 --> S3 --> S4 --> S5
   G --> S3
   T -. Freigabe .-> S5
-  TESTS["43 Tests grün"] --> S1
+  TESTS["51 Tests grün"] --> S1
   S1 -. nicht integriert .-> S6
 ```
 
@@ -45,7 +45,7 @@ flowchart LR
 - Der Fluss läuft von den Quellen über Dokumente, Kern und Prüfung ins Archiv
   und erst dann auf eine Oberfläche. Veröffentlicht wird nur mit Freigabe.
 - „Getestet" heißt: Code im Repository plus grüne Unit-Tests (Stand
-  2026-12-12: 43 Tests). Die FastAPI-HTTP-Schicht ist ausdrücklich nur
+  2026-12-12: 51 Tests). Die FastAPI-HTTP-Schicht ist ausdrücklich nur
   syntaxgeprüft, nicht laufzeitgetestet.
 - Sparte 06 ist geplant beziehungsweise Experiment und nicht in den Kern
   integriert.

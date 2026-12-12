@@ -1,0 +1,2 @@
+# Nur die Streamlit-App (streamlit_app.py). Kern und Tests brauchen nichts davon.
+streamlit>=1.37

@@ -29,9 +29,20 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 43 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3, API-Logik Phase 4 und sauberer Registry und Architektur-Seite).
+Stand 2026-12-12: 51 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3, API-Logik Phase 4 und sauberer Registry Architektur-Seite und Streamlit-App-Logik).
 
 Die bereinigte Registry liegt unter `registry/` (114 Einträge: 91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg). Audit und Zählung: `registry/REGISTRY_AUDIT.md`.
+
+## Streamlit-App
+
+Saubere neue App, `streamlit_app.py` im Repository-Root, einzige externe Abhängigkeit Streamlit. Übersicht mit ehrlichen Zahlen, Registry-Suche und -Filter, Architektur, Policy-Check über die echte Engine, Hash-Werkzeuge mit Sitzungs-Hashkette, CALM-Prüfung. Kein Netzwerk, kein externer Chat, kein Alt-HTML, keine Mock-Erfolge. Die Hashkette lebt nur in der Sitzung, speichert nur Hashes und ist kein WORM.
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Die Logik liegt testbar ohne Streamlit in `sparten/05_oberflaeche/app_logik.py`. Nicht deployt: Für Streamlit Cloud müssen Repository, Branch und Startdatei `streamlit_app.py` erst in den App-Einstellungen gebunden werden.
 
 ## Architektur
 
@@ -69,7 +80,7 @@ flowchart LR
   S2 --> S1 --> S3 --> S4 --> S5
   G --> S3
   T -. Freigabe .-> S5
-  TESTS["43 Tests grün"] --> S1
+  TESTS["51 Tests grün"] --> S1
   S1 -. nicht integriert .-> S6
 ```
 

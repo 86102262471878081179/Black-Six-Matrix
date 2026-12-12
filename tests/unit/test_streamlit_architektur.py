@@ -22,7 +22,7 @@ class ArchitekturTests(unittest.TestCase):
         src = mod.mermaid_source()
         self.assertIn("geplant", src)
         self.assertIn("FastAPI-HTTP nur Syntax", src)
-        self.assertIn("43 Tests grün", src)
+        self.assertIn("51 Tests grün", src)
         self.assertNotIn("Aragon", src)
 
     def test_sparten_structure(self):

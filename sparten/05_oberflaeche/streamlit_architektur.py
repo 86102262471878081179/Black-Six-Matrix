@@ -17,7 +17,7 @@ SPARTEN = (
     ("01 Kern", ("Policy-Engine: 5 Regeln, getestet",
                  "Registry: 114 Einträge, Validator",
                  "Hashkette, Cache, Parser, CALM: getestet",
-                 "43 Tests grün")),
+                 "51 Tests grün")),
     ("03 Prüfung", ("13 Prüfrollen: Arbeitsmethode",
                     "Primärbeleg vor Behauptung")),
     ("04 Archiv", ("94 Drive-Einträge, 73 sortiert", "8 Bibliotheken")),
