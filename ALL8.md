@@ -5,7 +5,7 @@ Stand: 2026-12-12. Read-only geprüft, nur lokal; nichts gepusht, gelöscht oder
 | Repo | Rolle | Übernommen | Nicht übernommen / Grund | Tests |
 |---|---|---|---|---|
 | Black-Six-Matrix | Hauptrepo | Policy-Engine, Registry-Loader, 5 neue Regeln | README mit maskiertem Schlüssel, Notebook-CSVs, HTML-Monolithen, leere Ordner, Backslash-CI | ja |
-| aragon-backend- | Quelle, einziges Backend geplant | nichts in dieser Runde | `main.py` Monolith mit api_key-Muster laut Audit; `render.yaml` mit Seal-Klartext und CORS `*`; `ingest-registry.py` enthält eingebettete Registry mit fallnahen Titeln und löscht eine vorhandene DB-Datei; Cache-Tests hängen an `main` und pytest | nein, nicht sicher isolierbar |
+| aragon-backend- | Quelle, einziges Backend geplant | Phase 3: sauberer `backend_core.py` (Cache, Hash-Kette, AST-Ausdruck, Registry-Parser) | `main.py` Monolith mit api_key-Muster laut Audit; `render.yaml` mit Seal-Klartext und CORS `*`; `ingest-registry.py` enthält eingebettete Registry mit fallnahen Titeln und löscht eine vorhandene DB-Datei; Cache-Tests hängen an `main` und pytest | nein, nicht sicher isolierbar |
 | Aragon-Ultima-Cockpit | Oberfläche / Prüfung | `b6_calm_validator.py` nach `sparten/03_pruefung/`, Zertifizierungszeile im Kopf entfernt | `app.py` Monolith mit token-Muster und Mocks; Pre-Commit-Hook ruft subprocess auf; Kernel-Loader an Streamlit/YAML-Konfiguration gebunden; CSV, Bilder, Duplikate | CALM ja |
 | -b6-core-infrastructure | 06 Ausbau, Experiment | nichts | Go- und Rust-Server jeweils mit langem Hex-Identifikator und Netzwerk, Rust schreibt Dateien, Layout kaputt, keine Tests; Uptime-Monitor mit festen Netzwerkzielen | nein |
 | Black-Six-Umtimate- | Archiv-Kandidat | nichts | README nur „New Generation“, HTML-Seite ungeprüft und nicht kopiert | nein |
@@ -15,7 +15,7 @@ Stand: 2026-12-12. Read-only geprüft, nur lokal; nichts gepusht, gelöscht oder
 
 ## Teststand
 
-Python 3.12.3, leere Umgebung, kein Bytecode: **24 Tests, alle OK** — 15 Policy-Engine, 5 Agenten-Registry, 4 CALM-Validator. Die CI führt genau diese Unit-Tests aus.
+Python 3.12.3, leere Umgebung, kein Bytecode: **30 Tests, alle OK** — 15 Policy-Engine, 5 Agenten-Registry, 4 CALM-Validator, 6 Backend-Kern. Die CI führt genau diese Unit-Tests aus.
 
 ## Ehrliche Grenze
 

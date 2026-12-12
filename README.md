@@ -29,7 +29,7 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 24 Tests, alle OK (inklusive CALM-Identifier-Validator). Die GitHub-Actions-CI führt genau diese Tests aus, nichts sonst.
+Stand 2026-12-12: 30 Tests, alle OK (inklusive CALM-Validator und Backend-Kern aus Phase 3, siehe PHASE3_BACKEND.md).
 
 ## Regeln
 
